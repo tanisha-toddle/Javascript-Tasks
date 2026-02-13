@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link href="./styles.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      
+      <h2>Snake Game</h2>
+
+      <div class="header">
+        <form>
+          <input
+            type="text"
+            placeholder="Enter your name...."
+            class="playername"
+          />
+          <button type="submit" class="start-button">start</button>
+        </form>
+
+        <a href="#scoreboard">View Scoreboard</a>
+      </div>
+
+      <div id="snake-grid"></div>
+
+      <div class="scoreboard-container">
+        <h4>Score Board</h4>
+
+        <ul class="scoreboard" id="scoreboard"></ul>
+      </div>
+
+    </div>
+
+    <script type="module" src="./index.js"></script>
+  </body>
+</html>

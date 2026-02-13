@@ -1,0 +1,153 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+:root{
+    --color-bg-dark: #1a1a1a;
+    --color-text-light: #ffffff;
+
+    --color-grid-bg: #6f4f4f;
+    --color-grid-border: #e4e495;
+    --color-cell-border: #eeeeee38;
+
+    --color-snake-body: #4ade80;
+    --color-snake-head: #22c55e;
+
+    --color-food: #ff4d4d;
+
+    --color-input-bg: #2a2a2a;
+    --color-button-bg: #333333;
+    --color-button-hover: #444444;
+}
+
+.container {
+    padding: 1rem;
+    height: 100vh;
+    width: 100vw;
+    overflow: scroll;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    justify-content: start;
+    align-items: center;
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+}
+
+
+#snake-grid {
+    min-height: 550px;
+    width: auto;
+    aspect-ratio: 1 / 1; 
+    background-color: var(--color-grid-bg);   
+    border: 5px solid var(--color-grid-border);
+
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    grid-template-rows: repeat(20, 1fr);
+
+    position: relative;
+}
+
+.cell {
+  border: 1px solid var(--color-cell-border);
+}
+
+
+.snake {
+    background-color: var(--color-snake-body);  
+}
+
+
+.snake-head {
+    background-color: var(--color-snake-head);   
+}
+
+.food {
+    background-color: var(--color-food);  
+    border-radius: 50%;
+    transform: scale(0.8);
+}
+
+.header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.header input {
+    padding: 0.5rem 1rem;
+    
+}
+
+.header button {
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+}
+
+.header a {
+    all: unset;
+    margin-left: 2rem;
+    cursor: pointer;
+    color: var(--color-text-light);
+    font-weight: 600;
+    border: 2px solid var(--color-grid-border);
+    padding: 0.5rem 1rem;
+}
+
+/* ScoreBoard Styles */
+
+.scoreboard-container{
+    width: 400px;
+    height: 400px;
+    background-color: var(--color-input-bg);
+    border: 2px solid var(--color-grid-border);
+    border-radius: 12px;
+    padding: 1rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Scoreboard Title */
+.scoreboard-container h4 {
+    text-align: center;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--color-cell-border);
+    padding-bottom: 0.5rem;
+}
+
+
+/* Scrollbar styling */
+.scoreboard::-webkit-scrollbar {
+    display: none;
+}
+
+.scoreboard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow: scroll;
+}
+
+/* Individual score item */
+.scoreboard-list-item {
+    list-style: disc;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+/* Hover effect */
+.scoreboard-list-item:hover {
+    transform: scale(1.02);
+    background-color: var(--color-button-hover);
+}
